@@ -17,9 +17,8 @@ description = "The nibOS image for the Anbernic RG DS+, how to check it, the rel
 
 ## nibOS {{ r.version }}
 
-The fourth beta, released {{ r.date }}: a low-battery warning, a long sleep that really ends
-in a power-off, and Linux 7.3.4. nibOS 0.1.0's features are all in, and the betas from
-here to 0.1.0 bring fixes. For the **Anbernic RG DS+** only. A DS+ running nibOS's image
+The first beta of nibOS 1.0, released {{ r.date }}: a much faster start, games over Wi-Fi and
+over the USB cable, and Linux 7.3.6. The betas from here to 1.0.0 bring fixes. For the **Anbernic RG DS+** only. A DS+ running nibOS's image
 (0.1.0-alpha1 or later) can take it as an [update](@/manual/updates.md) instead of a new card.
 Write the image to a microSD card of 16 GB or more with Raspberry Pi Imager or `dd`, or with
 balenaEtcher once it is unpacked: [Installing](@/manual/install.md) has every step.
@@ -78,18 +77,26 @@ use the `.img.xz`.
 
 ## Release notes
 
-What changed since 0.1.0-beta3:
+What changed since 0.1.0-beta4:
 
-- **A low-battery warning and a safe power-off.** At 10% and again at 5% the red LED blinks,
-  faster when lower, and `/run/nibos/battery-alert` says so for apps. At 2% the DS+ powers
-  itself off. Plugging in the charger clears it.
-- **Asleep too long, it really powers off.** With the lid closed it went back to sleep every
-  hour until the power key woke it, and then shut down instead of starting. It now powers off
-  after the set time, and a tap of power starts it.
-- **The power key starts the DS+ after a power-off, also after a sleep** (beta3's fix only held
-  until the first sleep).
-- **Linux 7.3.4**, the stable release, in place of a 7.3 release candidate.
+- **A faster start.** The CPU runs at full speed from the first stage of the bootloader, the
+  kernel loads less before it is needed, the files the boot UI needs are read ahead, and the
+  cards are mounted without waiting for the rest of the system. Background services start
+  after the boot UI.
+- **A faster power-off**: settings are copied to the card only when they changed, and a
+  service that won't stop is given five seconds.
+- **Receive games over Wi-Fi** (`nib drop on`): files sent with LocalSend are checked and
+  filed in the right console's folder. Off by default; a PIN can be set.
+- **Copy games over the USB cable**: hold Menu and plug a computer into the port marked USB,
+  and the cards appear on the computer as drives. Checked with a Mac; Windows is still to be
+  checked.
+- **Linux 7.3.6** and **Mesa 26.3.1**, both with nibOS's patches.
+- **Sleep and power-off are more reliable**, and settings are kept on an exFAT card again when
+  a port left a symbolic link among them.
 
+[0.1.0-beta4](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta4) brought a
+low-battery warning and safe power-off, a long sleep that really ends in a power-off, and
+Linux 7.3.4.
 [0.1.0-beta3](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta3) brought the power
 key starting the DS+ after a power-off, and help files (`/usr/share/nibos/help/`).
 [0.1.0-beta2](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta2) brought the
@@ -100,6 +107,7 @@ for updated devices.
 
 What changed in DSlot and the emulators is on [DSlot's download page]({{ ds }}/download/#release-notes).
 The earlier releases' notes are on their release pages:
+[0.1.0-beta4](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta4),
 [0.1.0-beta3](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta3),
 [0.1.0-beta2](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta2),
 [0.1.0-beta1](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta1),
@@ -130,11 +138,11 @@ image, and for at least three years after this release was last offered:
 | Part | Source |
 |---|---|
 | nibOS: kernel and U-Boot patches, device tree, hardware layer, tools | [abradburne/nibos](https://github.com/abradburne/nibos/tree/{{ r.tag }}) at `{{ r.tag }}` |
-| Arch Linux ARM packages | The source packages of the GPL and LGPL packages in `packages.txt`, attached to the [release]({{ r.url }}) |
+| Arch Linux ARM packages | Arch Linux ARM's and Arch Linux's own source for each package, at the version in `packages.txt`; a copy on request, in nibOS's [issues](https://github.com/abradburne/nibos/issues) |
 
 DSlot's image adds DSlot, its emulators and nibkit, whose sources are listed on
 [its download page]({{ ds }}/download/#licences-and-source).
 
-The kernel is mainline Linux 7.3.4 (`7595a62`) with the patches in nibOS's `kernel/`,
+The kernel is mainline Linux 7.3.6 (`1a03888`) with the patches in nibOS's `kernel/`,
 `socs/rk3568/kernel/` and `boards/rg-ds-plus/kernel/`; U-Boot is v2026.10 with the patches in
 `uboot/`, `socs/rk3568/uboot/` and `boards/rg-ds-plus/uboot/`.

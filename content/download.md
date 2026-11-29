@@ -17,8 +17,7 @@ description = "The nibOS image for the Anbernic RG DS+, how to check it, the rel
 
 ## nibOS {{ r.version }}
 
-The first beta of nibOS 1.0, released {{ r.date }}: a much faster start, games over Wi-Fi and
-over the USB cable, and Linux 7.3.6. The betas from here to 1.0.0 bring fixes. For the **Anbernic RG DS+** only. A DS+ running nibOS's image
+The second beta of nibOS 1.0 fixes timed power-off and checks for signed updates when Wi-Fi connects at boot or wake. Released {{ r.date }}. For the **Anbernic RG DS+** only. A DS+ running nibOS's image
 (0.1.0-alpha1 or later) can take it as an [update](@/manual/updates.md) instead of a new card.
 Write the image to a microSD card of 16 GB or more with Raspberry Pi Imager or `dd`, or with
 balenaEtcher once it is unpacked: [Installing](@/manual/install.md) has every step.
@@ -69,7 +68,7 @@ use the `.img.xz`.
 ## What's in it
 
 - **nibOS**: mainline U-Boot v2026.10 (SPL in Falcon mode: the kernel 0.65 s after reset),
-  mainline Linux 7.3.4 with nibOS's patches, Arch Linux ARM, nibOS's hardware layer, the safe
+  mainline Linux 7.3.6 with nibOS's patches, Arch Linux ARM, nibOS's hardware layer, the safe
   mode, the start-up and goodbye pictures, and the updater.
 - **The console**: on the top screen, with the touch keyboard on the bottom one; SSH (with a
   key from `provision.toml`) and Wi-Fi at boot.
@@ -77,22 +76,12 @@ use the `.img.xz`.
 
 ## Release notes
 
-What changed since 0.1.0-beta4:
+Changes since 1.0.0-beta1
 
-- **A faster start.** The CPU runs at full speed from the first stage of the bootloader, the
-  kernel loads less before it is needed, the files the boot UI needs are read ahead, and the
-  cards are mounted without waiting for the rest of the system. Background services start
-  after the boot UI.
-- **A faster power-off**: settings are copied to the card only when they changed, and a
-  service that won't stop is given five seconds.
-- **Receive games over Wi-Fi** (`nib drop on`): files sent with LocalSend are checked and
-  filed in the right console's folder. Off by default; a PIN can be set.
-- **Copy games over the USB cable**: hold Menu and plug a computer into the port marked USB,
-  and the cards appear on the computer as drives. Checked with a Mac; Windows is still to be
-  checked.
-- **Linux 7.3.6** and **Mesa 26.3.1**, both with nibOS's patches.
-- **Sleep and power-off are more reliable**, and settings are kept on an exFAT card again when
-  a port left a symbolic link among them.
+- **Timed shutdown on battery.** The system finishes waking before it starts shutting down, and the closed lid can no longer trigger a second suspend during shutdown.
+- **Wi-Fi update checks.** Booting or waking with Wi-Fi connected checks the configured channel for a signed update. Open the console and run `nib update check` to check manually.
+
+[1.0.0-beta1](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta1) introduced the faster boot, Wi-Fi game transfers and USB card sharing.
 
 [0.1.0-beta4](https://github.com/abradburne/nibos/releases/tag/v0.1.0-beta4) brought a
 low-battery warning and safe power-off, a long sleep that really ends in a power-off, and
@@ -132,8 +121,10 @@ The image carries, on its NIBOS partition:
 
 nibOS's own code is under the GNU GPL, version 3 or later ([Licences](@/licences.md)).
 
-**Source code.** The complete corresponding source for the GPL and LGPL software in this
-image, and for at least three years after this release was last offered:
+**Source code.** The release includes the source bundles for both images. The
+[source manifest]({{ r.download_base }}/nibos-{{ r.version }}-sources-manifest.tsv)
+lists each package, its checksum and the bundle that contains it. See the
+[source guide]({{ r.download_base }}/SOURCES.md) for download and build instructions.
 
 | Part | Source |
 |---|---|

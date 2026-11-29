@@ -16,6 +16,8 @@ sleeps on. `nib sleep` shows how long; `sudo nib sleep off-after 15` sets it in 
 `never` sleeps until woken. `nib lid ignore` stops the lid sleeping the DS+ (`nib lid sleep`
 puts it back).
 
+After timed power-off, hold power for about one second, release, and wait for startup.
+
 ## Powering off
 
 **Hold power for a second** to power off cleanly, or `sudo poweroff` (`sudo reboot` to

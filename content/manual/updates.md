@@ -7,6 +7,8 @@ weight = 7
 nibOS updates itself from its releases on GitHub, over Wi-Fi. An update replaces the whole
 system in one piece; **your home folder, data and settings stay**.
 
+Starting with 1.0.0-beta2, the device checks for a signed update when Wi-Fi connects after boot or wake. Run `nib update check` to check manually.
+
 ## How an update works
 
 The card holds two copies of the system, **A** and **B**. One runs; the other is spare.

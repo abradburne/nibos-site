@@ -76,10 +76,13 @@ use the `.img.xz`.
 
 ## Release notes
 
-Changes since 1.0.0-beta1
+Changes since 1.0.0-beta2
 
-- **Timed shutdown on battery.** The system finishes waking before it starts shutting down, and the closed lid can no longer trigger a second suspend during shutdown.
-- **Wi-Fi update checks.** Booting or waking with Wi-Fi connected checks the configured channel for a signed update. Open the console and run `nib update check` to check manually.
+- **Power-off is reliable again.** After a power-off, including the timed one after a long sleep on battery, the DS+ could need a long hold of the power key to start. A short press starts it now; checked with a 1-minute timed power-off after updating.
+- **Battery percentage after Battery Protect.** Turning Battery Protect off no longer makes the percentage jump to 100%, and a percentage that drifted while protection held the charge corrects itself once charging ends.
+- **Updates with a big game library.** An update no longer stops at "couldn't keep /home" when DSlot's cache of game pictures is large. This already applies to updating to beta3.
+
+[1.0.0-beta2](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta2) brought Wi-Fi update checks and a timed shutdown on battery that finishes waking first.
 
 [1.0.0-beta1](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta1) introduced the faster boot, Wi-Fi game transfers and USB card sharing.
 

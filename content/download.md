@@ -76,11 +76,11 @@ use the `.img.xz`.
 
 ## Release notes
 
-Changes since 1.0.0-beta2
+Changes since 1.0.0-beta3
 
-- **Power-off is reliable again.** After a power-off, including the timed one after a long sleep on battery, the DS+ could need a long hold of the power key to start. A short press starts it now; checked with a 1-minute timed power-off after updating.
-- **Battery percentage after Battery Protect.** Turning Battery Protect off no longer makes the percentage jump to 100%, and a percentage that drifted while protection held the charge corrects itself once charging ends.
-- **Updates with a big game library.** An update no longer stops at "couldn't keep /home" when DSlot's cache of game pictures is large. This already applies to updating to beta3.
+- **Settings after writing a new image.** The first boot mounts the data card even when its new partition has no name yet, and restoring settings waits for the card, tries again on a later boot if needed, and keeps the older copy until it is done. The DSlot image also brings GBA DS 1.8 and newer emulators (see [DSlot's site](https://dslot.alanb.dev/download/)).
+
+[1.0.0-beta3](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta3) made power-off reliable again, fixed the battery percentage after Battery Protect, and let updates through with a big game library.
 
 [1.0.0-beta2](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta2) brought Wi-Fi update checks and a timed shutdown on battery that finishes waking first.
 

@@ -76,9 +76,11 @@ use the `.img.xz`.
 
 ## Release notes
 
-Changes since 1.0.0-beta3
+Changes since 1.0.0-beta4
 
-- **Settings after writing a new image.** The first boot mounts the data card even when its new partition has no name yet, and restoring settings waits for the card, tries again on a later boot if needed, and keeps the older copy until it is done. The DSlot image also brings GBA DS 1.8 and newer emulators (see [DSlot's site](https://dslot.alanb.dev/download/)).
+- **Rumble works.** Games' rumble now reaches the motor (the DS Rumble Pak in DSperate, Game Boy Player rumble in GBA DS, ports that rumble), and it stops before the device sleeps. `nib rumble off` turns it off for the whole system. The DSlot image also brings switches for it and the newest emulators (see [DSlot's site](https://dslot.alanb.dev/download/)).
+
+[1.0.0-beta4](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta4) fixed settings after writing a new image, and brought GBA DS 1.8 and newer emulators to the DSlot image.
 
 [1.0.0-beta3](https://github.com/abradburne/nibos/releases/tag/v1.0.0-beta3) made power-off reliable again, fixed the battery percentage after Battery Protect, and let updates through with a big game library.
 
